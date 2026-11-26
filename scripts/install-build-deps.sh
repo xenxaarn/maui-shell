@@ -77,6 +77,4 @@ $APT_COMMAND install -qy --no-install-recommends \
     libkf6unitconversion-dev \
     libkf6widgetsaddons-dev \
     libkf6windowsystem-dev \
-    libkf6xmlgui-dev \
-    libkf6kcalendarcore-dev \
-    libkf6kcontacts-dev
+    libkf6xmlgui-dev
