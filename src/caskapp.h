@@ -5,7 +5,9 @@
 #include <QUrl>
 #include <QList>
 #include <QScreen>
+#include <QStringList>
 
+#include <QQmlError>
 
 QT_FORWARD_DECLARE_CLASS(QQmlApplicationEngine)
 
@@ -33,6 +35,7 @@ private:
     bool m_failSafe;
     bool m_started;
     bool m_windowed;
+    QStringList m_qmlErrors;
     QList<QScreen *>  m_screens;
 
     void verifyXdgRuntimeDir();
@@ -41,6 +44,7 @@ private Q_SLOTS:
     void startup();
     void shutdown();
     void objectCreated(QObject *object, const QUrl &);
+    void onQmlWarnings(const QList<QQmlError> &warnings);
 };
 
 class StartupEvent : public QEvent

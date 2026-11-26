@@ -6,6 +6,7 @@
 #include <QDBusError>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QQmlError>
 #include <QQmlExtensionPlugin>
 #include <QStandardPaths>
 #include <QtPlugin>
@@ -83,6 +84,7 @@ CaskApp::CaskApp(QObject *parent) : QObject(parent)
            // Application engine
     m_appEngine = new QQmlApplicationEngine(this);
     connect(m_appEngine, &QQmlApplicationEngine::objectCreated, this, &CaskApp::objectCreated);
+    connect(m_appEngine, &QQmlApplicationEngine::warnings, this, &CaskApp::onQmlWarnings);
 
            // Invoke shutdown sequence when quitting
     connect(QCoreApplication::instance(), &QCoreApplication::aboutToQuit, this, &CaskApp::shutdown);
@@ -192,6 +194,7 @@ void CaskApp::startup()
            // Load the compositor
    if (m_windowed && qEnvironmentVariableIsSet("WAYLAND_DISPLAY"))
     qputenv("WAYLAND_DISPLAY", "wayland-cask");
+    m_appEngine->rootContext()->setContextProperty(QStringLiteral("CaskErrorText"), QString());
     m_appEngine->load(m_url);
 
     m_started = true;
@@ -251,7 +254,19 @@ void CaskApp::objectCreated(QObject *object, const QUrl &)
     } else {
         // Load the error screen in case of error
         m_failSafe = true;
+        m_appEngine->rootContext()->setContextProperty(QStringLiteral("CaskErrorText"),
+                                                       m_qmlErrors.join(QLatin1Char('\n')));
         m_appEngine->load(QUrl(u"qrc:qt/qml/org/cask/shell/qml/ErrorScreen.qml"_qs));
+    }
+}
+
+void CaskApp::onQmlWarnings(const QList<QQmlError> &warnings)
+{
+    for (const QQmlError &error : warnings)
+    {
+        const QString message = error.toString();
+        qWarning().noquote() << message;
+        m_qmlErrors << message;
     }
 }
 

@@ -70,11 +70,14 @@ WaylandOutput
                 {
                     anchors.fill: parent
                     title: i18n("Error")
-                    body: i18n("The shell failed to be loaded")
+                    body: CaskErrorText && CaskErrorText.length > 0
+                          ? CaskErrorText
+                          : i18n("The shell failed to be loaded")
                     emoji: "dialog-error-symbolic"
                     Action
                     {
                         text: i18n("Quit")
+                        onTriggered: Qt.quit()
                     }
                 }
             }
