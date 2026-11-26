@@ -24,6 +24,7 @@ find_package(KF6 ${REQUIRED_KF_VERSION} REQUIRED COMPONENTS
     Service
     CoreAddons)
 
+find_package(MauiKit4 REQUIRED)
 find_package(MauiMan4 REQUIRED)
 find_package(CaskServer REQUIRED)
 
