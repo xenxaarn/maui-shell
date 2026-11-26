@@ -6,6 +6,7 @@ import QtQuick.Controls
 import org.mauikit.controls as Maui
 import org.maui.cask as Cask
 
+import "items"
 import "items/player"
 import "items/sliders"
 import "items/toggles"
@@ -203,6 +204,12 @@ Control
             //                    onTriggered: _revealer.toggle()
             //                }
             //            }
+
+            ClockItem
+            {
+                id: _clockItem
+                labelsVisible: control.labelsVisible
+            }
 
             TogglesItem
             {

@@ -68,6 +68,7 @@ qt_add_qml_module(${PROJECT_NAME}
     qml/CaskScreen.qml
     qml/ErrorScreen.qml
     qml/shell/statusbar/StatusBar.qml
+    qml/shell/statusbar/items/ClockItem.qml
     qml/shell/tasksbar/TaskBar.qml
     qml/shell/AppsOverview.qml
     qml/shell/tasksbar/Launcher.qml
