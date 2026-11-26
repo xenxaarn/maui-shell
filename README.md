@@ -29,10 +29,6 @@ Run all build scripts  :
 ```bash
 ./scripts/deploy-all.sh
 ```
-Cask builds without the Maui app suite (no Calendar or FileBrowsing). To check it :
-```bash
-./scripts/check-debloat.sh
-```
 
 # Running
 
