@@ -23,11 +23,15 @@ https://github.com/xenxaarn/maui-shell.git
 ```
 Run :
 ```bash
-./install-build-deps.sh
+./scripts/install-build-deps.sh
 ```
 Run all build scripts  :
 ```bash
-./deploy-all.sh
+./scripts/deploy-all.sh
+```
+Cask builds without the Maui app suite (no Calendar or FileBrowsing). To check it :
+```bash
+./scripts/check-debloat.sh
 ```
 
 # Running
