@@ -8,8 +8,6 @@ import org.maui.cask as Cask
 
 import QtQuick.Effects
 
-import Qt.labs.platform as Labs
-
 Maui.Page
 {
     id: control
@@ -23,8 +21,6 @@ Maui.Page
     property bool opened : false
 
     property alias searchBar : _searchBar
-
-    signal placeClicked(string path)
 
     Keys.enabled: true
     Keys.onEscapePressed: control.close()
@@ -405,131 +401,6 @@ Maui.Page
                 }
             }
         }
-
-//        Page
-//        {
-//            padding: Maui.Style.space.big
-//            background: null
-
-//            contentItem: Flow
-//            {
-
-//                GridView
-//                {
-//                    id: _quickSection
-//                    implicitHeight: contentHeight
-//                    implicitWidth: 200
-//                    currentIndex :-1
-
-//                    cellWidth: Math.floor(width/3)
-//                    cellHeight: cellWidth
-//                    interactive: false
-
-//                    model: Maui.BaseModel
-//                    {
-//                        list: FB.PlacesList
-//                        {
-//                            groups: [FB.FMList.QUICK_PATH, FB.FMList.PLACES_PATH]
-//                        }
-//                    }
-
-//                    header: Maui.LabelDelegate
-//                    {
-//                        width: parent.width
-//                        isSection: true
-//                        label: i18n("Places")
-//                    }
-
-//                    delegate: Item
-//                    {
-//                        height: GridView.view.cellHeight
-//                        width: GridView.view.cellWidth
-
-//                        Maui.GridBrowserDelegate
-//                        {
-//                            isCurrentItem: parent.GridView.isCurrentItem
-//                            anchors.fill: parent
-//                            anchors.margins: Maui.Style.space.tiny
-//                            iconSource: model.icon
-//                            iconSizeHint: Maui.Style.iconSizes.medium
-//                            template.isMask: true
-//                            label1.text: model.label
-//                            labelsVisible: false
-//                            tooltipText: model.label
-//                            onClicked:
-//                            {
-//                                placeClicked(model.path)
-//                                FB.FM.openUrl(model.path)
-//                            }
-//                        }
-//                    }
-//                }
-
-//                GridView
-//                {
-//                    id: _recentSection
-//                    implicitHeight: contentHeight
-//                    implicitWidth: 300
-//                    currentIndex :-1
-
-//                    cellWidth: Math.floor(width/3)
-//                    cellHeight: cellWidth
-//                    interactive: false
-
-//                    model: Maui.BaseModel
-//                    {
-//                        list: Cask.RecentFiles
-//                        {
-//                            url: Labs.StandardPaths.writableLocation(Labs.StandardPaths.DownloadLocation)
-//                            //                                        filters: FB.FM.nameFilters(FB.FMList.IMAGE)
-
-//                        }
-//                    }
-
-//                    header: Maui.LabelDelegate
-//                    {
-//                        width: parent.width
-//                        isSection: true
-//                        label: i18n("Downloads")
-//                    }
-
-//                    delegate: Item
-//                    {
-//                        height: GridView.view.cellHeight
-//                        width: GridView.view.cellWidth
-
-//                        Maui.GridBrowserDelegate
-//                        {
-//                            isCurrentItem: parent.GridView.isCurrentItem
-//                            anchors.fill: parent
-//                            anchors.margins: Maui.Style.space.tiny
-//                            iconSource: model.icon
-//                            imageSource: model.thumbnail
-//                            iconSizeHint: Maui.Style.iconSizes.medium
-//                            label1.text: model.label
-//                            template.labelSizeHint: 32
-//                            labelsVisible: !FB.FM.checkFileType(FB.FMList.IMAGE, model.mime)
-//                            tooltipText: model.label
-//                        }
-//                    }
-//                }
-
-//                Maui.GalleryRollItem
-//                {
-//                    implicitHeight: 220
-//                    implicitWidth: 280
-//                    images: _pictures.urls
-
-//                    Cask.RecentFiles
-//                    {
-//                        id: _pictures
-//                        url: Labs.StandardPaths.writableLocation(Labs.StandardPaths.PicturesLocation)
-//                        filters: FB.FM.nameFilters(FB.FMList.IMAGE)
-
-//                    }
-//                }
-//            }
-//        }
 
     }
     DragHandler
